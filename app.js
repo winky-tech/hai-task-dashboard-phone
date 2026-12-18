@@ -186,6 +186,7 @@ const previewStatus = {
     { project_key: "shotgun", project_name: "Shotgun", project_url: "https://ai.joinhandshake.com/fellow/projects", available_count: 0, check_status: "ok" },
     { project_key: "geardown", project_name: "Gear Down", project_url: "https://ai.joinhandshake.com/fellow/projects", available_count: 0, check_status: "ok" },
     { project_key: "vitruvius", project_name: "Vitruvius", project_url: "https://ai.joinhandshake.com/fellow/projects", available_count: 0, check_status: "ok" },
+    { project_key: "conductor", project_name: "Conductor", project_url: "https://ai.joinhandshake.com/fellow/projects", available_count: 0, check_status: "ok" },
   ],
   projectSummaries: [
     { key: "ivy", name: "Ivy", projectUrl: "https://ai.joinhandshake.com/fellow/projects", total: 4, needsAttention: 1, inReview: 1, earnedEstimate: 450, paidOutEstimate: 450, availableCount: 0, availabilityStatus: "ok" },
@@ -196,6 +197,7 @@ const previewStatus = {
     { key: "shotgun", name: "Shotgun", projectUrl: "https://ai.joinhandshake.com/fellow/projects", total: 0, needsAttention: 0, inReview: 0, earnedEstimate: 0, paidOutEstimate: 0, availableCount: 0, availabilityStatus: "ok" },
     { key: "geardown", name: "Gear Down", projectUrl: "https://ai.joinhandshake.com/fellow/projects", total: 0, needsAttention: 0, inReview: 0, earnedEstimate: 0, paidOutEstimate: 0, availableCount: 0, availabilityStatus: "ok" },
     { key: "vitruvius", name: "Vitruvius", projectUrl: "https://ai.joinhandshake.com/fellow/projects", total: 0, needsAttention: 0, inReview: 0, earnedEstimate: 0, paidOutEstimate: 0, availableCount: 0, availabilityStatus: "ok" },
+    { key: "conductor", name: "Conductor", projectUrl: "https://ai.joinhandshake.com/fellow/projects", total: 0, needsAttention: 0, inReview: 0, earnedEstimate: 0, paidOutEstimate: 0, availableCount: 0, availabilityStatus: "ok" },
   ],
   tasks: previewTasks,
 };
@@ -577,7 +579,7 @@ function renderRegisteredNotifications(data) {
   elements.notificationButton.textContent = enabled ? "Disable alerts" : "Enable alerts";
   elements.notificationButton.disabled = notificationSettingsBusy || PREVIEW_MODE;
   const projects = (data.projects || []).filter((project) =>
-    project.check_status !== "hidden" && ["ivy", "roadhouse", /* "jet", "lever", */ "shotgun", "geardown", "vitruvius"].includes(project.project_key));
+    project.check_status !== "hidden" && ["ivy", "roadhouse", /* "jet", "lever", */ "shotgun", "geardown", "vitruvius", "conductor"].includes(project.project_key));
   const muted = new Set(deviceAlertSettings.mutedProjectKeys);
   elements.projectAlertSettings.hidden = projects.length === 0;
   elements.projectAlertSettings.innerHTML = projects.map((project) => {
